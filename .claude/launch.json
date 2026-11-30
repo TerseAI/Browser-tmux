@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "actor", "runtimeExecutable": "terse", "runtimeArgs": ["actor", "dev", "--port", "7180"], "cwd": "actor", "port": 7180 },
+    { "name": "terminal", "runtimeExecutable": "bun", "runtimeArgs": ["server.ts"], "cwd": "client", "port": 7181 }
+  ]
+}

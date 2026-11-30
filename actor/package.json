@@ -1,0 +1,24 @@
+{
+    "name": "actor",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "bun": ">=1.4.2"
+    },
+    "scripts": {
+        "dev": "terse actor dev",
+        "check": "tsc --noEmit"
+    },
+    "dependencies": {
+        "terse-sdk": "0.24.2",
+        "unkernel": "^0.2.0-261128-df6d726",
+        "zod": "^4.3.6"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "typescript": "~5.9.3"
+    },
+    "trustedDependencies": [
+        "esbuild"
+    ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun index.ts",
+    "check": "tsc --noEmit",
+    "terminal": "bun server.ts"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "terse-sdk": "0.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}
