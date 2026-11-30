@@ -6,19 +6,25 @@ Boxes stay awake only while the guest is doing something, and they sleep as soon
 
 ## Run it
 
+Needs [Bun](https://bun.sh) 1.4.2+ (for JSPI) and the Terse CLI:
+
+```sh
+bun add -g terse-cli
+```
+
 Terminal 1, the actors:
 
 ```sh
-cd actor && terse actor dev --port 7180
+cd actor && bun install && terse actor dev
 ```
 
-Terminal 2, the page server (it serves the page and issues WebSocket grants):
+Terminal 2, the page server:
 
 ```sh
-cd client && terse actor generate && bun run terminal
+cd client && bun install && terse actor generate && bun run terminal
 ```
 
-Open http://127.0.0.1:7181/?ws=main. Another `?ws=` is another workspace, and `?box=` sets the first pane's machine.
+Open http://127.0.0.1:7181/?ws=main. The first box downloads the Debian image (cached in `~/.cache/unkernel`) and boots in a few seconds.
 
 Every shortcut is two steps: hold Ctrl and press B, let go, then press the key. The bar at the top of the page shows the basic ones, and each hint there is also clickable.
 
@@ -45,7 +51,7 @@ There is also a one-shot CLI: `bun index.ts exec --id box 'uname -a'`, `bun inde
   - `onResume` restores the VM from the snapshot in SQLite and reattaches every saved shell with `vm.attach()`.
   - `onGracefulShutdown` takes a final snapshot before the actor sleeps.
 - **`ShellSession`** (`actor/src/ShellSession.ts`): one detachable pty plus its last 64 KB of scrollback. Each shell's scrollback is stored next to the snapshot.
-- **Shell output** arrives between actor calls, where `this.broadcast` isn't allowed, so it goes out through the actor's own reference (`LinuxBox.get(id).broadcast`), batched every 10 ms.
+- **Shell output** arrives between actor calls, where `this.broadcast` isn't allowed, so it goes out through the actor's own reference (`LinuxBox.get(id).broadcast`), one broadcast in flight per shell.
 - **Awake only while busy.** A heartbeat alarm runs every 5 s, which is under the runtime's idle timeout. It counts the guest as busy if, since the last heartbeat:
   - it printed to a shell,
   - it moved bytes over the network or disk (Claude Code waiting on its API counts), or
